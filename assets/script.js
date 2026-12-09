@@ -171,7 +171,7 @@ function renderFeatured(){
     SITE.publications.slice(0,3).forEach(p=>{
       pub.appendChild(el("li", {}, [
         el("div", { class:"kicker" }, [`${p.year} • ${p.venue}`]),
-        createSmartLink(p, [localize(p, "title")]),
+        createSmartLink(p, [p.title || ""]),
         el("div", { class:"small" }, [localize(p, "authors")]),
       ]));
     });
@@ -279,7 +279,7 @@ function buildPublicationInline(p){
   const nodes = [];
   const kind    = getPubKind(p);
   const authors = localize(p, "authors");
-  const title   = localize(p, "title");
+  const title   = p.title   || "";
   const venue   = localize(p, "venue");
   const year    = p.year    || "";
   const pages   = p.pages;
@@ -341,6 +341,8 @@ function pubItemNode(p, index){
   const title   = p.title   || "";
   const venue   = p.venue   || "";
   const year    = p.year    || "";
+  const note    = (p.note   || "").trim();
+  const boldNote = (p.note_bold || "").trim();
 
   // 1行目: 著者
   const authorsEl = el("div", { class:"pub-authors" }, [authors]);
@@ -355,7 +357,7 @@ function pubItemNode(p, index){
 
   const titleEl = el("div", { class:"pub-title" }, [titleInner]);
 
-  // 3行目: venue（斜体）と year
+  // 3行目: 会議名（斜体）、年、補足情報
   const metaChildren = [];
   if(venue){
     metaChildren.push(el("span", { class:"pub-venue" }, [venue]));
@@ -363,6 +365,15 @@ function pubItemNode(p, index){
   if(year){
     const prefix = venue ? ", " : "";
     metaChildren.push(document.createTextNode(`${prefix}${year}.`));
+  }
+  if(note){
+    const prefix = metaChildren.length ? " " : "";
+    metaChildren.push(`${prefix}${note}`);
+  }
+  if(boldNote){
+    const separator = note ? ", " : " ";
+    if(metaChildren.length) metaChildren.push(separator);
+    metaChildren.push(el("strong", {}, [boldNote]));
   }
   const metaEl = el("div", { class:"pub-meta" }, metaChildren);
 
