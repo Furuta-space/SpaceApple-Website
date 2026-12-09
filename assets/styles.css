@@ -438,6 +438,10 @@ body{
   font-size: 0.9rem;
 }
 
+.pub-note-bold{
+  color: #ed1a3d;
+}
+
 /* venue だけ斜体 */
 .pub-venue{
   font-style: italic;

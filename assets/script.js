@@ -373,7 +373,7 @@ function pubItemNode(p, index){
   if(boldNote){
     const separator = note ? ", " : " ";
     if(metaChildren.length) metaChildren.push(separator);
-    metaChildren.push(el("strong", {}, [boldNote]));
+    metaChildren.push(el("strong", { class:"pub-note-bold" }, [boldNote]));
   }
   const metaEl = el("div", { class:"pub-meta" }, metaChildren);
 
