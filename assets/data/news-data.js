@@ -1,6 +1,7 @@
 window.SITE = window.SITE || {};
 
 window.SITE.news = [
+  { date: "2026-04-01", text: "東北大学大学院 工学研究科 航空宇宙工学専攻 博士後期3年の課程へ入学しました。", text_en: "I entered the doctoral program in Aerospace Engineering at Tohoku University.", tags: ["Education"] },
   { date: "2026-03-13", text: "日本航空宇宙学会北部支部2026年講演会（＠仙台）で発表を行いました。", text_en: "I gave a presentation at the 2026 JSASS Northern Branch Conference in Sendai.", tags: ["Conference"] },
   { date: "2026-03-08", text: "第22回種子島ロケットコンテストでアカデミック賞を受賞しました。", text_en: "I won the Academic Award at the 22nd Tanegashima Rocket Contest.", tags: ["Award"] },
   { date: "2025-12-10", text: "ホームページをリニューアルしました。", text_en: "I renewed this website.", tags: ["Others"] },
